@@ -5,3 +5,4 @@ inspection.png
 .DS_Store
 index.html
 .ruff_cache/
+results.csv
