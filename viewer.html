@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Computer Vision · Defect Detection • Inspection lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f5ef;
+      color: #162e2a;
+      font: 15px system-ui;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 4%;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #ccd3c9;
+      padding-bottom: 16px;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    strong:before {
+      content: "◩";
+      color: #008368;
+      margin-right: 8px;
+    }
+    small,
+    label,
+    figcaption,
+    footer {
+      font: 12px monospace;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -0.05em;
+      margin: 24px 0 5px;
+    }
+    p {
+      line-height: 1.55;
+      color: #48605a;
+      margin: 6px 0 18px;
+    }
+    select,
+    button {
+      font: 600 14px system-ui;
+      color: inherit;
+      border: 1px solid #c8d0c9;
+      padding: 9px 13px;
+      background: white;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #def5e8;
+    }
+    nav label {
+      display: grid;
+      gap: 5px;
+      flex: 1;
+    }
+    section {
+      background: #113732;
+      color: white;
+      padding: 19px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    b {
+      font: 500 28px monospace;
+      display: block;
+      color: #aeffd0;
+      margin-top: 4px;
+    }
+    input {
+      flex: 1;
+      min-width: 80px;
+      accent-color: #8eeab5;
+    }
+    section .row {
+      border-top: 1px solid #42645d;
+      padding-top: 13px;
+      margin-top: 16px;
+    }
+    section button {
+      color: #cbffe0;
+      background: transparent;
+      border: 1px solid #588479;
+    }
+    section button:hover {
+      background: #366257;
+    }
+    .push {
+      margin-left: auto;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    canvas {
+      width: 100%;
+      border-radius: 9px;
+      background: #dae1dc;
+    }
+    figcaption {
+      padding-top: 6px;
+    }
+    #detail {
+      font-weight: 600;
+    }
+    #refs img {
+      width: 63px;
+      border-radius: 5px;
+    }
+    details {
+      border-top: 1px solid #ccd3c9;
+      padding: 17px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    footer {
+      line-height: 1.6;
+    }
+    a {
+      color: inherit;
+    }
+    @media (max-width: 620px) {
+      #stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      article {
+        grid-template-columns: 1fr 1fr;
+      }
+      figure:first-child {
+        grid-column: span 2;
+      }
+      nav label {
+        min-width: 100px;
+      }
+      select {
+        max-width: 100%;
+      }
+      main {
+        padding: 15px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong>Computer Vision · Defect Detection</strong
+      ><small>MVTEC AD &nbsp; / &nbsp; 183 TEST IMAGES</small>
+    </header>
+    <h1>Which defects slip through?</h1>
+    <p>
+      Compare three inspection methods. Move the alert threshold to see which
+      defects you catch and how many good parts you flag.
+    </p>
+    <nav>
+      <label
+        >PART<select id="part">
+          <option value="bottle">Bottle</option>
+          <option value="transistor">Transistor</option>
+        </select></label
+      >
+      <label
+        >METHOD<select id="method">
+          <option value="DINOv2">DINOv2 · patch matching</option>
+          <option value="Spatial">DINOv2 · position penalty</option>
+          <option value="RGB">RGB · baseline</option>
+        </select></label
+      >
+      <label
+        >REFERENCE IMAGES<select id="shots">
+          <option>4</option>
+          <option>1</option>
+        </select></label
+      >
+    </nav>
+    <section>
+      <div id="stats" aria-live="polite"></div>
+      <div class="row">
+        <label for="cut">ALERT ABOVE <output id="val"></output></label
+        ><input type="range" id="cut" min="0" step="any" /><button id="reset">
+          Reset threshold
+        </button>
+      </div>
+    </section>
+    <div class="row">
+      <select id="filter" aria-label="Filter cases">
+        <option>All cases</option>
+        <option>Missed defects</option>
+        <option>False alarms</option>
+        <option>Caught defects</option>
+        <option>Correct passes</option>
+      </select>
+      <small id="count" class="push"></small
+      ><button id="prev" aria-label="Previous case">←</button
+      ><button id="next" aria-label="Next case">→</button>
+    </div>
+    <article id="images">
+      <figure>
+        <canvas></canvas>
+        <figcaption>01 / ORIGINAL</figcaption>
+      </figure>
+      <figure>
+        <canvas></canvas>
+        <figcaption>02 / ANOMALY HEAT</figcaption>
+      </figure>
+      <figure>
+        <canvas></canvas>
+        <figcaption>03 / LABELED DEFECT</figcaption>
+      </figure>
+    </article>
+    <div id="detail"></div>
+    <p>
+      Orange highlights the most unusual patches within this image. Mint shows
+      the human annotation. Heat intensity is scaled separately for each photo.
+    </p>
+    <details>
+      <summary>Reference photos and scoring</summary>
+      <p id="refs" class="row"></p>
+      <p>
+        DINOv2 compares each patch with its closest reference patch. Spatial
+        adds a distance penalty for matching across locations. RGB compares
+        average colors at the same position. The score averages the three most
+        unusual patches. Each default threshold is the maximum score on 20
+        separate good training images.
+      </p>
+      <p>
+        AUROC measures ranking across thresholds. Peak hits count defective
+        images where the hottest patch center falls inside the annotation. This
+        offline viewer replays saved predictions. Adjusting thresholds here
+        explores the test set and cannot validate a new operating point.
+      </p>
+    </details>
+    <footer>
+      <span
+        >Resized photos and masks ©
+        <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+          >MVTec Software GmbH</a
+        >
+        · via
+        <a href="https://huggingface.co/datasets/Voxel51/mvtec-ad">Voxel51</a> ·
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          >CC BY-NC-SA 4.0</a
+        ></span
+      >
+    </footer>
+  </main>
+  <script>
+    const data = __PREDICTIONS__;
+    const el = (id) => document.getElementById(id);
+    let group,
+      key,
+      metrics,
+      list,
+      index = 0,
+      version = 0;
+    const score = (c) => c[key].score;
+    function init() {
+      group = data[el("part").value];
+      key = el("method").value + " / " + el("shots").value;
+      metrics = group.summary[key];
+      el("cut").max =
+        Math.max(metrics.threshold, ...group.cases.map(score)) * 1.05;
+      el("cut").value = metrics.threshold;
+      el("refs").innerHTML = group.refs
+        .slice(0, +el("shots").value)
+        .map(
+          (s) =>
+            '<img alt="Normal reference" src="data:image/jpeg;base64,' +
+            s +
+            '">',
+        )
+        .join("");
+      refresh();
+    }
+    function result(c) {
+      const flag = score(c) > Number(el("cut").value);
+      return c.label === "good" ? (flag ? 2 : 4) : flag ? 3 : 1;
+    }
+    function refresh() {
+      const n = (i) => group.cases.filter((c) => result(c) === i).length;
+      el("stats").innerHTML = [
+        ["IMAGE AUROC", metrics.auc.toFixed(3)],
+        ["DEFECTS CAUGHT", n(3) + " / " + metrics.defects],
+        ["FALSE ALARMS", n(2) + " / " + metrics.good],
+        ["PEAK HITS", metrics.hits + " / " + metrics.defects],
+      ]
+        .map(([a, b]) => "<div><small>" + a + "</small><b>" + b + "</b></div>")
+        .join("");
+      el("val").textContent = Number(el("cut").value).toFixed(4);
+      const f = el("filter").selectedIndex;
+      list = group.cases
+        .filter((c) => !f || result(c) === f)
+        .sort((a, b) => score(b) - score(a));
+      index = 0;
+      draw();
+    }
+    async function draw() {
+      const id = ++version,
+        c = list[index];
+      el("count").textContent = list.length
+        ? index + 1 + " / " + list.length
+        : "0 / 0";
+      el("prev").disabled = el("next").disabled = list.length < 2;
+      el("images").style.display = c ? "grid" : "none";
+      if (!c) {
+        el("detail").textContent = "No matching cases at this threshold.";
+        return;
+      }
+      el("detail").textContent = [
+        c.label.replaceAll("_", " "),
+        "Score " + score(c).toFixed(4),
+        ["", "Missed defect", "False alarm", "Caught defect", "Correct pass"][
+          result(c)
+        ],
+      ].join("   ·   ");
+      const photo = new Image(),
+        mask = new Image();
+      photo.src = "data:image/jpeg;base64," + c.photo;
+      mask.src = "data:image/png;base64," + c.mask;
+      await Promise.all([photo.decode(), mask.decode()]);
+      if (id !== version) return;
+      document.querySelectorAll("canvas").forEach((canvas, i) => {
+        canvas.width = canvas.height = 224;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(photo, 0, 0);
+        if (!i) return;
+        const frame = ctx.getImageData(0, 0, 224, 224);
+        ctx.drawImage(mask, 0, 0);
+        const m = ctx.getImageData(0, 0, 224, 224).data;
+        for (let p = 0; p < 224 * 224; p++) {
+          const h =
+            c[key].heat[
+              Math.floor(p / 3136) * 16 + Math.floor((p % 224) / 14)
+            ] / 255;
+          const a = i === 1 ? 0.85 * h ** 2.8 : (0.78 * m[4 * p]) / 255;
+          const color = i === 1 ? [255, 72, 0] : [70, 255, 174];
+          for (let j = 0; j < 3; j++)
+            frame.data[4 * p + j] =
+              frame.data[4 * p + j] * (1 - a) + color[j] * a;
+        }
+        ctx.putImageData(frame, 0, 0);
+      });
+    }
+    for (const name of ["part", "method", "shots"]) el(name).onchange = init;
+    el("reset").onclick = init;
+    el("cut").oninput = el("filter").onchange = refresh;
+    for (const [name, delta] of [
+      ["next", 1],
+      ["prev", -1],
+    ])
+      el(name).onclick = () => {
+        index = (index + delta + list.length) % list.length;
+        draw();
+      };
+    init();
+  </script>
+</html>
