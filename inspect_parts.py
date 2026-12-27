@@ -19,19 +19,20 @@ def encoder():
     ).eval()
 
 
-def read(path):
+def read(path, size=SIZE):
     with Image.open(path) as im:
         return (
             ImageOps.exif_transpose(im)
             .convert("RGB")
-            .resize((SIZE, SIZE), Image.Resampling.BICUBIC)
+            .resize((size, size), Image.Resampling.BICUBIC)
         )
 
 
 @torch.inference_mode()
 def features(model, images):
     x = torch.tensor(np.stack([np.asarray(im) for im in images])).float() / 255
-    rgb = x.reshape(-1, GRID, 14, GRID, 14, 3).mean((2, 4)).flatten(1, 2)
+    grid = x.shape[1] // 14
+    rgb = x.reshape(-1, grid, 14, grid, 14, 3).mean((2, 4)).flatten(1, 2)
     x = (x - torch.tensor([0.485, 0.456, 0.406])) / torch.tensor([0.229, 0.224, 0.225])
     tokens = model(pixel_values=x.permute(0, 3, 1, 2)).last_hidden_state[:, 1:]
     return torch.nn.functional.normalize(tokens, dim=-1), rgb

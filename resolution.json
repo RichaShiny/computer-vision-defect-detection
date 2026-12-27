@@ -1,0 +1,80 @@
+{
+  "224px top 3": {
+    "threshold": 0.2937779426574707,
+    "auc": 0.7983,
+    "alerts": {
+      "bent_lead": [
+        3,
+        10
+      ],
+      "cut_lead": [
+        1,
+        10
+      ],
+      "damaged_case": [
+        9,
+        10
+      ],
+      "good": [
+        8,
+        60
+      ],
+      "misplaced": [
+        9,
+        10
+      ]
+    }
+  },
+  "448px top 3": {
+    "threshold": 0.3320579528808594,
+    "auc": 0.8842,
+    "alerts": {
+      "bent_lead": [
+        1,
+        10
+      ],
+      "cut_lead": [
+        1,
+        10
+      ],
+      "damaged_case": [
+        9,
+        10
+      ],
+      "good": [
+        5,
+        60
+      ],
+      "misplaced": [
+        6,
+        10
+      ]
+    }
+  },
+  "448px top 12": {
+    "threshold": 0.28870144486427307,
+    "auc": 0.9071,
+    "alerts": {
+      "bent_lead": [
+        1,
+        10
+      ],
+      "cut_lead": [
+        0,
+        10
+      ],
+      "damaged_case": [
+        9,
+        10
+      ],
+      "good": [
+        2,
+        60
+      ],
+      "misplaced": [
+        7,
+        10
+      ]
+    }
+  }
+}
