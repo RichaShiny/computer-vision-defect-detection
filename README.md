@@ -17,11 +17,25 @@ All test images from two MVTec AD categories, four normal references per categor
 | Transistor | DINOv2 | .798 | 22/40 | 8/60 | 19/40 |
 | Transistor | DINOv2 + position | .760 | 20/40 | 7/60 | 18/40 |
 
-**Failure analysis.** DINOv2 missed 9 of 10 cut leads and 7 of 10 bent leads, compared with just one damaged case and one misplaced transistor. Thin leads may occupy too little of a 14 × 14 patch at 224 px. A next experiment would compare higher resolution with crops centered on the leads using a fresh validation split.
+**Failure analysis.** DINOv2 missed 9 of 10 cut leads and 7 of 10 bent leads, compared with just one damaged case and one misplaced transistor. Thin leads may occupy too little of a 14 × 14 patch at 224 px. I tested higher resolution on the same split in the follow-up below.
 
 **A failed hypothesis.** After seeing the initial scores, I tested whether penalizing distant patch matches would help preserve part layout. The penalty reduced transistor AUROC and caught two fewer defects. This exploratory result applies to one penalty strength and one reference set.
 
 **More examples can shift the decision boundary.** On bottles, moving from one to four DINOv2 references improved AUROC from .9984 to 1.000 but reduced detections from 62 to 61. The maximum normal calibration score remained above two defective samples. See [all 12 configurations](metrics.json).
+
+## Does higher resolution catch more damaged leads?
+
+Doubling the image width and height improved ranking but reduced detections at the calibrated threshold. Each row uses the same four references, the same 20 good calibration images and the same 100 test images. Each configuration sets its own threshold to the highest calibration score.
+
+| Input | Patches averaged | AUROC | Defects caught | Bent or cut leads caught | False alarms |
+|---|---:|---:|---:|---:|---:|
+| 224 × 224 | 3 | .7983 | 22/40 | 4/20 | 8/60 |
+| 448 × 448 | 3 | .8842 | 17/40 | 2/20 | 5/60 |
+| 448 × 448 | 12 | .9071 | 17/40 | 1/20 | 2/60 |
+
+At 448 px the grid has four times as many patches. Averaging 12 keeps the same fraction of the image as averaging three at 224 px. The best ranking still missed every cut lead. The default stays at 224 px. A next step is to compare recall at a fixed false alarm budget on a separate validation set.
+
+Run `python resolution.py` after `python download.py` to regenerate [the per-class results](resolution.json). Each pair under `alerts` gives the number flagged and the total in that class. The experiment reuses a test split already examined during error analysis, so these findings are exploratory.
 
 ## Research behind the implementation
 
