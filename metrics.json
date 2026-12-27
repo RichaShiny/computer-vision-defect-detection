@@ -1,0 +1,114 @@
+{
+  "bottle": {
+    "DINOv2 / 1": {
+      "auc": 0.9984,
+      "threshold": 0.29380854964256287,
+      "caught": 62,
+      "defects": 63,
+      "false": 1,
+      "good": 20,
+      "hits": 49
+    },
+    "Spatial / 1": {
+      "auc": 0.9992,
+      "threshold": 0.3914678990840912,
+      "caught": 61,
+      "defects": 63,
+      "false": 0,
+      "good": 20,
+      "hits": 51
+    },
+    "RGB / 1": {
+      "auc": 0.9032,
+      "threshold": 0.16552047431468964,
+      "caught": 29,
+      "defects": 63,
+      "false": 0,
+      "good": 20,
+      "hits": 43
+    },
+    "DINOv2 / 4": {
+      "auc": 1.0,
+      "threshold": 0.2734917104244232,
+      "caught": 61,
+      "defects": 63,
+      "false": 0,
+      "good": 20,
+      "hits": 51
+    },
+    "Spatial / 4": {
+      "auc": 0.9984,
+      "threshold": 0.3301181495189667,
+      "caught": 60,
+      "defects": 63,
+      "false": 0,
+      "good": 20,
+      "hits": 50
+    },
+    "RGB / 4": {
+      "auc": 0.9278,
+      "threshold": 0.14947137236595154,
+      "caught": 33,
+      "defects": 63,
+      "false": 0,
+      "good": 20,
+      "hits": 43
+    }
+  },
+  "transistor": {
+    "DINOv2 / 1": {
+      "auc": 0.7467,
+      "threshold": 0.4075971841812134,
+      "caught": 18,
+      "defects": 40,
+      "false": 4,
+      "good": 60,
+      "hits": 17
+    },
+    "Spatial / 1": {
+      "auc": 0.7392,
+      "threshold": 0.47657886147499084,
+      "caught": 19,
+      "defects": 40,
+      "false": 9,
+      "good": 60,
+      "hits": 8
+    },
+    "RGB / 1": {
+      "auc": 0.5833,
+      "threshold": 0.3737787902355194,
+      "caught": 6,
+      "defects": 40,
+      "false": 1,
+      "good": 60,
+      "hits": 11
+    },
+    "DINOv2 / 4": {
+      "auc": 0.7983,
+      "threshold": 0.2937779426574707,
+      "caught": 22,
+      "defects": 40,
+      "false": 8,
+      "good": 60,
+      "hits": 19
+    },
+    "Spatial / 4": {
+      "auc": 0.7596,
+      "threshold": 0.33961448073387146,
+      "caught": 20,
+      "defects": 40,
+      "false": 7,
+      "good": 60,
+      "hits": 18
+    },
+    "RGB / 4": {
+      "auc": 0.6621,
+      "threshold": 0.24239496886730194,
+      "caught": 10,
+      "defects": 40,
+      "false": 3,
+      "good": 60,
+      "hits": 14
+    }
+  }
+}

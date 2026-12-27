@@ -1,0 +1,7 @@
+data/
+.venv/
+__pycache__/
+inspection.png
+.DS_Store
+index.html
+.ruff_cache/
