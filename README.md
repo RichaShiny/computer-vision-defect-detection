@@ -23,6 +23,20 @@ All test images from two MVTec AD categories, four normal references per categor
 
 **More examples can shift the decision boundary.** On bottles, moving from one to four DINOv2 references improved AUROC from .9984 to 1.000 but reduced detections from 62 to 61. The maximum normal calibration score remained above two defective samples. See [all 12 configurations](metrics.json).
 
+## What does a lower threshold buy?
+
+Allowing two of the 20 normal calibration photos to trigger review caught both previously missed bottle breaks. It also sent three good bottles for review. On transistors, the same allowance caught one more bent lead and one more damaged case. The number of false alarms stayed at eight.
+
+| Calibration alerts allowed | Bottle defects caught | Good bottles flagged | Transistor defects caught | Good transistors flagged |
+|---|---:|---:|---:|---:|
+| 0 of 20 | 61/63 | 0/20 | 22/40 | 8/60 |
+| 1 of 20 | 61/63 | 0/20 | 22/40 | 8/60 |
+| 2 of 20 | 63/63 | 3/20 | 24/40 | 8/60 |
+
+Each column uses the same 224 px DINOv2 scores and four references per category. Only the cutoff changes. All three settings missed nine of ten cut leads. The test images have already informed error analysis, so these comparisons are exploratory. The [batch command](BATCH.md) still defaults to zero.
+
+After `python download.py`, run `python compare_alerts.py > calibration.json` to regenerate the [per-class counts and thresholds](calibration.json). Each pair under `alerts` gives the number flagged and the total for that class.
+
 ## Does higher resolution catch more damaged leads?
 
 Doubling the image width and height improved ranking but reduced detections at the calibrated threshold. Each row uses the same four references, the same 20 good calibration images and the same 100 test images. Each configuration sets its own threshold to the highest calibration score.
