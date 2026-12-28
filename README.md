@@ -73,7 +73,7 @@ python extract.py
 python evaluate.py
 ~~~
 
-Optionally run `node test_viewer.cjs` after evaluation to check the filters, navigation, and reset behavior in all 12 configurations. This test uses a simulated DOM and skips canvas rendering.
+Run `node test_viewer.cjs` with Node.js alone to check filtering, score order, navigation and reset across 12 configurations. A fresh checkout uses synthetic scores, including ties at the cutoff. When `index.html` exists the test uses the generated predictions. Use `--fixture` to test the template explicitly or `--generated` to require the evaluation output. Both modes simulate the DOM and skip canvas rendering.
 
 The downloader pins the Voxel51 snapshot. In metadata order, training images 1–4 form the reference pool, 5–24 set thresholds, and all test images are scored. One-shot runs use only image 1 from the reference pool. The extractor caches [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) patch features and RGB means. Set PATCH_MODEL to a local model directory for offline extraction. Evaluation regenerates metrics.json and, when viewer.html is present, builds index.html from that template. Rerun extraction after changing data or preprocessing.
 
