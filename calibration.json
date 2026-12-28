@@ -1,0 +1,156 @@
+{
+  "bottle": [
+    {
+      "budget": 0,
+      "threshold": 0.2734917104244232,
+      "calibration_alerts": 0,
+      "alerts": {
+        "broken_small": [
+          20,
+          22
+        ],
+        "broken_large": [
+          20,
+          20
+        ],
+        "good": [
+          0,
+          20
+        ],
+        "contamination": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "budget": 1,
+      "threshold": 0.264070063829422,
+      "calibration_alerts": 1,
+      "alerts": {
+        "broken_small": [
+          20,
+          22
+        ],
+        "broken_large": [
+          20,
+          20
+        ],
+        "good": [
+          0,
+          20
+        ],
+        "contamination": [
+          21,
+          21
+        ]
+      }
+    },
+    {
+      "budget": 2,
+      "threshold": 0.1962553858757019,
+      "calibration_alerts": 2,
+      "alerts": {
+        "broken_small": [
+          22,
+          22
+        ],
+        "broken_large": [
+          20,
+          20
+        ],
+        "good": [
+          3,
+          20
+        ],
+        "contamination": [
+          21,
+          21
+        ]
+      }
+    }
+  ],
+  "transistor": [
+    {
+      "budget": 0,
+      "threshold": 0.2937779426574707,
+      "calibration_alerts": 0,
+      "alerts": {
+        "damaged_case": [
+          9,
+          10
+        ],
+        "misplaced": [
+          9,
+          10
+        ],
+        "bent_lead": [
+          3,
+          10
+        ],
+        "cut_lead": [
+          1,
+          10
+        ],
+        "good": [
+          8,
+          60
+        ]
+      }
+    },
+    {
+      "budget": 1,
+      "threshold": 0.293314129114151,
+      "calibration_alerts": 1,
+      "alerts": {
+        "damaged_case": [
+          9,
+          10
+        ],
+        "misplaced": [
+          9,
+          10
+        ],
+        "bent_lead": [
+          3,
+          10
+        ],
+        "cut_lead": [
+          1,
+          10
+        ],
+        "good": [
+          8,
+          60
+        ]
+      }
+    },
+    {
+      "budget": 2,
+      "threshold": 0.2871340811252594,
+      "calibration_alerts": 2,
+      "alerts": {
+        "damaged_case": [
+          10,
+          10
+        ],
+        "misplaced": [
+          9,
+          10
+        ],
+        "bent_lead": [
+          4,
+          10
+        ],
+        "cut_lead": [
+          1,
+          10
+        ],
+        "good": [
+          8,
+          60
+        ]
+      }
+    }
+  ]
+}
