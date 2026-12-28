@@ -65,6 +65,8 @@ The downloader pins the Voxel51 snapshot. In metadata order, training images 1â€
 
 ### Inspect your own photos
 
+For a folder of parts, [run batch inspection](BATCH.md) to export a review CSV. You can set a false alarm budget on a separate set of known-good photos with `--max-calibration-alerts`.
+
 ~~~sh
 python inspect_parts.py query.jpg good1.jpg good2.jpg good3.jpg good4.jpg
 ~~~

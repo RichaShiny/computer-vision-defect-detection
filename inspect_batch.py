@@ -43,8 +43,17 @@ def score_files(model, bank, paths):
         yield from zip(chunk, values)
 
 
-def report(calibration, queries, output):
-    threshold = float(np.max(calibration))
+def calibration_threshold(calibration, max_alerts=0):
+    """Allow at most max_alerts known-good scores strictly above the cutoff."""
+    if not 0 <= max_alerts < len(calibration):
+        raise ValueError("Expected 0 <= max_alerts < number of calibration scores")
+    if not np.isfinite(calibration).all():
+        raise ValueError("Calibration scores must be finite")
+    return float(sorted(calibration, reverse=True)[max_alerts])
+
+
+def report(calibration, queries, output, max_alerts=0):
+    threshold = calibration_threshold(calibration, max_alerts)
     writer = csv.writer(output)
     writer.writerow(["file", "score", "threshold", "review"])
     for path, score in queries:
@@ -61,8 +70,16 @@ def main():
     for arg in ("references", "calibration", "queries"):
         parser.add_argument(arg, type=Path)
     parser.add_argument("--output", type=Path, default=Path("results.csv"))
+    parser.add_argument(
+        "--max-calibration-alerts",
+        type=int,
+        default=0,
+        help="Maximum known-good calibration images above the cutoff (default: 0)",
+    )
     args = parser.parse_args()
     refs, cal, queries = map(files, (args.references, args.calibration, args.queries))
+    if not 0 <= args.max_calibration_alerts < len(cal):
+        parser.error(f"--max-calibration-alerts must be between 0 and {len(cal) - 1}")
     check_split(refs, cal, queries)
     if args.output.exists():
         parser.error("Choose a new output filename to preserve existing results")
@@ -76,7 +93,7 @@ def main():
     calibration = [value for _, value in score_files(model, bank, cal)]
     predictions = list(score_files(model, bank, queries))
     with args.output.open("x", newline="", encoding="utf-8") as output:
-        report(calibration, predictions, output)
+        report(calibration, predictions, output, args.max_calibration_alerts)
 
 
 if __name__ == "__main__":
